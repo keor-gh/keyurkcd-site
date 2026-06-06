@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Keyur Kumar</title>
+<title>Keyur KCD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -27,6 +27,19 @@
   --font-body:'DM Sans',sans-serif;
 }
 
+[data-theme="dark"]{
+  --bg:#0a0f1a;
+  --white:#111827;
+  --ink:#e2e8f0;
+  --ink-dim:#94a3b8;
+  --ink-faint:#475569;
+  --border:#1e2a3a;
+  --border-blue:#1e3a5f;
+  --blue-pale:#0f1e35;
+  --navy:#e2e8f0;
+  --navy-mid:#cbd5e1;
+}
+
 html{font-size:15px;scroll-behavior:smooth}
 
 body{
@@ -36,9 +49,10 @@ body{
   font-weight:300;
   min-height:100vh;
   overflow-x:hidden;
+  transition:background 200ms ease, color 200ms ease;
 }
 
-/* ── NAV ── */
+/* NAV */
 nav{
   position:sticky;
   top:0;
@@ -51,17 +65,22 @@ nav{
   align-items:center;
   justify-content:space-between;
   height:56px;
+  transition:background 200ms ease;
 }
+
+[data-theme="dark"] nav{background:rgba(10,15,26,0.92)}
 
 .nav-logo{
   font-family:var(--font-display);
   font-size:1.1rem;
   font-weight:600;
-  color:var(--navy);
+  color:var(--ink);
   letter-spacing:-0.01em;
 }
 
 .nav-logo span{color:var(--blue)}
+
+.nav-right{display:flex;align-items:center;gap:24px}
 
 .nav-links{
   display:flex;
@@ -80,7 +99,22 @@ nav{
 
 .nav-links a:hover{color:var(--blue)}
 
-/* ── HERO ── */
+.theme-btn{
+  background:none;
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:5px 10px;
+  font-size:0.72rem;
+  font-weight:500;
+  color:var(--ink-dim);
+  cursor:pointer;
+  transition:all 150ms ease;
+  letter-spacing:0.02em;
+}
+
+.theme-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* HERO */
 .hero{
   padding:100px 48px 80px;
   max-width:1100px;
@@ -108,16 +142,6 @@ nav{
   border-radius:20px;
   margin-bottom:24px;
 }
-
-.hero-eyebrow::before{
-  content:'';
-  width:5px;height:5px;
-  border-radius:50%;
-  background:var(--blue);
-  animation:blink 2s ease-in-out infinite;
-}
-
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
 
 .hero-name{
   font-family:var(--font-display);
@@ -153,7 +177,7 @@ nav{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  background:var(--navy);
+  background:var(--blue);
   color:#fff;
   font-size:0.78rem;
   font-weight:500;
@@ -164,7 +188,7 @@ nav{
   letter-spacing:0.01em;
 }
 
-.btn-primary:hover{background:var(--navy-mid)}
+.btn-primary:hover{background:var(--blue-light)}
 
 .btn-secondary{
   display:inline-flex;
@@ -184,10 +208,8 @@ nav{
 
 .btn-secondary:hover{border-color:var(--blue);color:var(--blue)}
 
-/* HERO RIGHT — card stack */
-.hero-right{
-  animation:fadeUp 0.7s 0.15s ease both;
-}
+/* HERO CARD */
+.hero-right{animation:fadeUp 0.7s 0.15s ease both}
 
 .hero-card{
   background:var(--white);
@@ -243,15 +265,8 @@ nav{
   flex-shrink:0;
 }
 
-.hl .subject-badge{
-  background:var(--blue);
-  color:#fff;
-}
-
-.sl .subject-badge{
-  background:var(--border);
-  color:var(--ink-faint);
-}
+.hl .subject-badge{background:var(--blue);color:#fff}
+.sl .subject-badge{background:var(--border);color:var(--ink-faint)}
 
 .hero-card-footer{
   margin-top:14px;
@@ -264,7 +279,7 @@ nav{
   gap:6px;
 }
 
-/* ── SECTIONS ── */
+/* SECTIONS */
 .section{
   max-width:1100px;
   margin:0 auto;
@@ -295,7 +310,7 @@ nav{
   letter-spacing:-0.02em;
 }
 
-/* ── ABOUT ── */
+/* ABOUT */
 .about-text{
   font-size:1.05rem;
   line-height:1.85;
@@ -304,12 +319,9 @@ nav{
   font-weight:300;
 }
 
-.about-text strong{
-  color:var(--ink);
-  font-weight:500;
-}
+.about-text strong{color:var(--ink);font-weight:500}
 
-/* ── CURRENTLY LEARNING ── */
+/* LEARNING */
 .learning-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
@@ -333,7 +345,7 @@ nav{
 }
 
 .learning-icon{
-  font-size:1.4rem;
+  font-size:1rem;
   flex-shrink:0;
   width:36px;
   height:36px;
@@ -342,23 +354,14 @@ nav{
   justify-content:center;
   background:var(--blue-pale);
   border-radius:8px;
+  color:var(--blue);
+  font-weight:600;
 }
 
-.learning-info{}
+.learning-name{font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:2px}
+.learning-desc{font-size:0.72rem;color:var(--ink-faint)}
 
-.learning-name{
-  font-size:0.85rem;
-  font-weight:500;
-  color:var(--ink);
-  margin-bottom:2px;
-}
-
-.learning-desc{
-  font-size:0.72rem;
-  color:var(--ink-faint);
-}
-
-/* ── PROJECTS ── */
+/* PROJECTS */
 .projects-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -393,17 +396,9 @@ nav{
   transform:translateY(-2px);
 }
 
-.project-card:hover::after{
-  color:var(--blue);
-  transform:translate(2px,-2px);
-}
+.project-card:hover::after{color:var(--blue);transform:translate(2px,-2px)}
 
-.project-card.soon{
-  opacity:0.5;
-  cursor:default;
-  pointer-events:none;
-}
-
+.project-card.soon{opacity:0.5;cursor:default;pointer-events:none}
 .project-card.soon::after{content:''}
 
 .project-status{
@@ -418,14 +413,6 @@ nav{
 }
 
 .project-status.live{color:var(--blue)}
-.project-status.live::before{
-  content:'';
-  width:5px;height:5px;
-  border-radius:50%;
-  background:var(--blue);
-  animation:blink 2s ease-in-out infinite;
-}
-
 .project-status.soon-label{color:var(--ink-faint)}
 
 .project-name{
@@ -437,18 +424,9 @@ nav{
   letter-spacing:-0.01em;
 }
 
-.project-desc{
-  font-size:0.82rem;
-  color:var(--ink-dim);
-  line-height:1.65;
-  margin-bottom:16px;
-}
+.project-desc{font-size:0.82rem;color:var(--ink-dim);line-height:1.65;margin-bottom:16px}
 
-.project-tags{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap}
 
 .project-tag{
   font-size:0.62rem;
@@ -460,18 +438,10 @@ nav{
   border:1px solid var(--border-blue);
 }
 
-.project-tag.grey{
-  background:var(--bg);
-  color:var(--ink-faint);
-  border-color:var(--border);
-}
+.project-tag.grey{background:var(--bg);color:var(--ink-faint);border-color:var(--border)}
 
-/* ── CONTACT ── */
-.contact-row{
-  display:flex;
-  gap:16px;
-  flex-wrap:wrap;
-}
+/* CONTACT */
+.contact-row{display:flex;gap:16px;flex-wrap:wrap}
 
 .contact-link{
   display:inline-flex;
@@ -488,15 +458,10 @@ nav{
   transition:all 150ms ease;
 }
 
-.contact-link:hover{
-  border-color:var(--border-blue);
-  color:var(--blue);
-  box-shadow:0 2px 12px rgba(37,99,235,0.08);
-}
+.contact-link:hover{border-color:var(--border-blue);color:var(--blue);box-shadow:0 2px 12px rgba(37,99,235,0.08)}
+.contact-icon{font-size:0.9rem;font-weight:600;color:var(--blue)}
 
-.contact-icon{font-size:1rem}
-
-/* ── FOOTER ── */
+/* FOOTER */
 footer{
   border-top:1px solid var(--border);
   padding:24px 48px;
@@ -505,10 +470,9 @@ footer{
   justify-content:space-between;
   font-size:0.72rem;
   color:var(--ink-faint);
-  max-width:100%;
 }
 
-/* ── ANIMATIONS ── */
+/* ANIMATIONS */
 @keyframes fadeUp{
   from{opacity:0;transform:translateY(16px)}
   to{opacity:1;transform:translateY(0)}
@@ -520,12 +484,9 @@ footer{
   transition:opacity 0.6s ease, transform 0.6s ease;
 }
 
-.reveal.visible{
-  opacity:1;
-  transform:translateY(0);
-}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-/* ── RESPONSIVE ── */
+/* RESPONSIVE */
 @media(max-width:900px){
   nav{padding:0 24px}
   .hero{grid-template-columns:1fr;padding:60px 24px 40px;gap:40px}
@@ -539,13 +500,16 @@ footer{
 <body>
 
 <nav>
-  <div class="nav-logo">Keyur <span>Kumar</span></div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#learning">Learning</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-logo">K<span>.</span>C<span>.</span>D</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-btn">Dark</button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -572,7 +536,7 @@ footer{
         <div class="subject sl">Spanish Ab <span class="subject-badge">SL</span></div>
       </div>
       <div class="hero-card-footer">
-        📍 International Baccalaureate · Full Diploma
+        ◎ International Baccalaureate · Full Diploma
       </div>
     </div>
   </div>
@@ -597,42 +561,42 @@ footer{
   </div>
   <div class="learning-grid">
     <div class="learning-item">
-      <div class="learning-icon">💻</div>
+      <div class="learning-icon">&lt;/&gt;</div>
       <div class="learning-info">
         <div class="learning-name">Programming</div>
         <div class="learning-desc">Python, web development, building tools</div>
       </div>
     </div>
     <div class="learning-item">
-      <div class="learning-icon">📈</div>
+      <div class="learning-icon">$</div>
       <div class="learning-info">
         <div class="learning-name">Finance</div>
         <div class="learning-desc">Investing, economics, financial literacy</div>
       </div>
     </div>
     <div class="learning-item">
-      <div class="learning-icon">🎸</div>
+      <div class="learning-icon">♩</div>
       <div class="learning-info">
         <div class="learning-name">Guitar</div>
         <div class="learning-desc">Fundamentals and consistent practice</div>
       </div>
     </div>
     <div class="learning-item">
-      <div class="learning-icon">🗣️</div>
+      <div class="learning-icon">అ</div>
       <div class="learning-info">
         <div class="learning-name">Telugu</div>
         <div class="learning-desc">Reading, writing, and vocabulary</div>
       </div>
     </div>
     <div class="learning-item">
-      <div class="learning-icon">🏋️</div>
+      <div class="learning-icon">↑</div>
       <div class="learning-info">
         <div class="learning-name">Fitness</div>
         <div class="learning-desc">Strength training and active lifestyle</div>
       </div>
     </div>
     <div class="learning-item">
-      <div class="learning-icon">🏀</div>
+      <div class="learning-icon">◎</div>
       <div class="learning-info">
         <div class="learning-name">Basketball</div>
         <div class="learning-desc">Skills and overall athleticism</div>
@@ -649,24 +613,14 @@ footer{
   </div>
   <div class="projects-grid">
 
-    <a class="project-card" href="https://news.keyurkcd.com" target="_blank" rel="noopener">
-      <div class="project-status live">Live</div>
-      <div class="project-name">Intel Brief</div>
-      <div class="project-desc">AI-powered morning intelligence briefing. Aggregates 50+ RSS sources across India, world, business, and tech. One Claude API call per day — cost optimized.</div>
+    <a class="project-card" href="https://tools.keyurkcd.com" target="_blank" rel="noopener">
+      <div class="project-status live">— Live</div>
+      <div class="project-name">Personal Tools</div>
+      <div class="project-desc">A collection of purpose-built tools for daily use — including Intel Brief, an AI-powered morning intelligence dashboard. Each tool is cost-optimized and runs lean.</div>
       <div class="project-tags">
         <span class="project-tag">Python</span>
         <span class="project-tag">Flask</span>
         <span class="project-tag">Claude API</span>
-        <span class="project-tag">Railway</span>
-      </div>
-    </a>
-
-    <a class="project-card" href="https://tools.keyurkcd.com" target="_blank" rel="noopener">
-      <div class="project-status live">Live</div>
-      <div class="project-name">Personal Tools</div>
-      <div class="project-desc">A collection of purpose-built tools for daily use. Each tool is cost-optimized and built to solve a specific problem.</div>
-      <div class="project-tags">
-        <span class="project-tag">HTML</span>
         <span class="project-tag">Vercel</span>
       </div>
     </a>
@@ -675,18 +629,14 @@ footer{
       <div class="project-status soon-label">Coming Soon</div>
       <div class="project-name">Unnamed Tool</div>
       <div class="project-desc">Next project in development.</div>
-      <div class="project-tags">
-        <span class="project-tag grey">TBD</span>
-      </div>
+      <div class="project-tags"><span class="project-tag grey">TBD</span></div>
     </div>
 
     <div class="project-card soon">
       <div class="project-status soon-label">Coming Soon</div>
       <div class="project-name">Unnamed Tool</div>
       <div class="project-desc">Next project in development.</div>
-      <div class="project-tags">
-        <span class="project-tag grey">TBD</span>
-      </div>
+      <div class="project-tags"><span class="project-tag grey">TBD</span></div>
     </div>
 
   </div>
@@ -700,31 +650,43 @@ footer{
   </div>
   <div class="contact-row">
     <a class="contact-link" href="mailto:keyurcd@gmail.com">
-      <span class="contact-icon">✉️</span>
+      <span class="contact-icon">@</span>
       keyurcd@gmail.com
     </a>
     <a class="contact-link" href="https://github.com/keyurkcd" target="_blank" rel="noopener">
-      <span class="contact-icon">⌥</span>
+      <span class="contact-icon">&lt;&gt;</span>
       github.com/keyurkcd
     </a>
   </div>
 </section>
 
 <footer>
-  <span>Keyur Kumar — keyurkcd.com</span>
+  <span>Keyur KCD — keyurkcd.com</span>
   <span id="footer-date"></span>
 </footer>
 
 <script>
-// Clock
 document.getElementById('footer-date').textContent =
   new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 
-// Scroll reveal
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
 },{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-btn').textContent = isDark ? 'Dark' : 'Light';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+
+(function(){
+  const t = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('theme-btn').textContent = t === 'dark' ? 'Light' : 'Dark';
+})();
 </script>
 </body>
 </html>
