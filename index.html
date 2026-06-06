@@ -3,32 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KCD — Personal OS</title>
+<title>Keyur Kumar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#080808;
-  --surface:#0f0f0f;
-  --surface2:#161616;
-  --border:#1e1e1e;
-  --border2:#2a2a2a;
-  --ink:#f0ece4;
-  --ink-dim:#6b6660;
-  --ink-mid:#9a9490;
-  --gold:#c8a96e;
-  --gold-dim:#7a6540;
-  --green:#4a8a5a;
-  --red:#8a4a4a;
-  --font-display:'Syne',sans-serif;
-  --font-mono:'Syne Mono',monospace;
+  --navy:#0a1628;
+  --navy-mid:#1a2e4a;
+  --blue:#2563eb;
+  --blue-light:#3b82f6;
+  --blue-pale:#eff6ff;
+  --bg:#f8fafd;
+  --white:#ffffff;
+  --ink:#0f172a;
+  --ink-dim:#475569;
+  --ink-faint:#94a3b8;
+  --border:#e2e8f0;
+  --border-blue:#bfdbfe;
+  --font-display:'Fraunces',serif;
   --font-body:'DM Sans',sans-serif;
 }
 
 html{font-size:15px;scroll-behavior:smooth}
+
 body{
   background:var(--bg);
   color:var(--ink);
@@ -38,383 +38,693 @@ body{
   overflow-x:hidden;
 }
 
-/* ── GRAIN OVERLAY ── */
-body::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events:none;
-  z-index:1000;
-  opacity:0.4;
-}
-
-/* ── HEADER ── */
-header{
-  padding:28px 40px;
+/* ── NAV ── */
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(248,250,253,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 48px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  background:rgba(8,8,8,0.92);
-  backdrop-filter:blur(12px);
-  z-index:100;
+  height:56px;
 }
 
-.wordmark{
+.nav-logo{
   font-family:var(--font-display);
-  font-size:1.05rem;
-  font-weight:800;
-  letter-spacing:0.2em;
-  text-transform:uppercase;
-  color:var(--ink);
+  font-size:1.1rem;
+  font-weight:600;
+  color:var(--navy);
+  letter-spacing:-0.01em;
 }
 
-.wordmark span{color:var(--gold)}
+.nav-logo span{color:var(--blue)}
 
-.header-right{
+.nav-links{
   display:flex;
-  align-items:center;
-  gap:20px;
+  gap:32px;
+  list-style:none;
 }
 
-.status-line{
-  font-family:var(--font-mono);
-  font-size:0.6rem;
+.nav-links a{
+  font-size:0.78rem;
+  font-weight:500;
   color:var(--ink-dim);
-  letter-spacing:0.1em;
-  display:flex;
-  align-items:center;
-  gap:8px;
+  text-decoration:none;
+  letter-spacing:0.02em;
+  transition:color 150ms ease;
 }
 
-.dot{
-  width:5px;height:5px;
-  border-radius:50%;
-  background:var(--green);
-  animation:blink 2s ease-in-out infinite;
-}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.nav-links a:hover{color:var(--blue)}
 
 /* ── HERO ── */
 .hero{
-  padding:80px 40px 60px;
-  max-width:900px;
-  animation:fadeUp 0.8s ease forwards;
-}
-
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.hero-label{
-  font-family:var(--font-mono);
-  font-size:0.6rem;
-  letter-spacing:0.2em;
-  text-transform:uppercase;
-  color:var(--gold);
-  margin-bottom:20px;
-  display:flex;
+  padding:100px 48px 80px;
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
   align-items:center;
-  gap:12px;
 }
 
-.hero-label::before{
-  content:'';
-  width:24px;
-  height:1px;
-  background:var(--gold);
-}
+.hero-left{animation:fadeUp 0.7s ease forwards}
 
-.hero-name{
-  font-family:var(--font-display);
-  font-size:clamp(3rem, 8vw, 6rem);
-  font-weight:800;
-  line-height:0.95;
-  letter-spacing:-0.02em;
-  color:var(--ink);
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:0.7rem;
+  font-weight:500;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--blue);
+  background:var(--blue-pale);
+  border:1px solid var(--border-blue);
+  padding:4px 10px;
+  border-radius:20px;
   margin-bottom:24px;
 }
 
-.hero-name .dim{color:var(--ink-dim)}
+.hero-eyebrow::before{
+  content:'';
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--blue);
+  animation:blink 2s ease-in-out infinite;
+}
 
-.hero-desc{
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero-name{
+  font-family:var(--font-display);
+  font-size:clamp(3rem,6vw,5rem);
+  font-weight:600;
+  line-height:1.0;
+  letter-spacing:-0.03em;
+  color:var(--navy);
+  margin-bottom:20px;
+}
+
+.hero-name em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--blue);
+}
+
+.hero-tagline{
   font-size:1rem;
-  color:var(--ink-mid);
-  line-height:1.7;
-  max-width:500px;
+  color:var(--ink-dim);
+  line-height:1.75;
+  max-width:420px;
+  margin-bottom:36px;
+}
+
+.hero-cta{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--navy);
+  color:#fff;
+  font-size:0.78rem;
+  font-weight:500;
+  padding:10px 20px;
+  border-radius:6px;
+  text-decoration:none;
+  transition:background 150ms ease;
+  letter-spacing:0.01em;
+}
+
+.btn-primary:hover{background:var(--navy-mid)}
+
+.btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:transparent;
+  color:var(--ink-dim);
+  font-size:0.78rem;
+  font-weight:500;
+  padding:10px 20px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  text-decoration:none;
+  transition:all 150ms ease;
+  letter-spacing:0.01em;
+}
+
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue)}
+
+/* HERO RIGHT — card stack */
+.hero-right{
+  animation:fadeUp 0.7s 0.15s ease both;
+}
+
+.hero-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:24px;
+  box-shadow:0 4px 24px rgba(10,22,40,0.06);
+}
+
+.hero-card-label{
+  font-size:0.62rem;
+  font-weight:500;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin-bottom:16px;
+}
+
+.ib-subjects{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.subject{
+  padding:8px 12px;
+  border-radius:6px;
+  font-size:0.78rem;
+  font-weight:400;
+  color:var(--ink-dim);
+  background:var(--bg);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.subject.hl{
+  background:var(--blue-pale);
+  border-color:var(--border-blue);
+  color:var(--navy);
+  font-weight:500;
+}
+
+.subject-badge{
+  font-size:0.55rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  padding:2px 5px;
+  border-radius:3px;
+  text-transform:uppercase;
+  flex-shrink:0;
+}
+
+.hl .subject-badge{
+  background:var(--blue);
+  color:#fff;
+}
+
+.sl .subject-badge{
+  background:var(--border);
+  color:var(--ink-faint);
+}
+
+.hero-card-footer{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  font-size:0.72rem;
+  color:var(--ink-faint);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* ── SECTIONS ── */
+.section{
+  max-width:1100px;
+  margin:0 auto;
+  padding:64px 48px;
+  border-top:1px solid var(--border);
+}
+
+.section-header{
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  margin-bottom:40px;
+}
+
+.section-num{
+  font-family:var(--font-display);
+  font-size:0.78rem;
+  font-weight:300;
+  font-style:italic;
+  color:var(--blue);
+}
+
+.section-title{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  font-weight:600;
+  color:var(--navy);
+  letter-spacing:-0.02em;
+}
+
+/* ── ABOUT ── */
+.about-text{
+  font-size:1.05rem;
+  line-height:1.85;
+  color:var(--ink-dim);
+  max-width:680px;
   font-weight:300;
 }
 
-/* ── DIVIDER ── */
-.section-divider{
-  padding:0 40px;
-  margin:40px 0 32px;
+.about-text strong{
+  color:var(--ink);
+  font-weight:500;
+}
+
+/* ── CURRENTLY LEARNING ── */
+.learning-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:12px;
+}
+
+.learning-item{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:16px 20px;
   display:flex;
   align-items:center;
+  gap:14px;
+  transition:border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.learning-item:hover{
+  border-color:var(--border-blue);
+  box-shadow:0 2px 12px rgba(37,99,235,0.08);
+}
+
+.learning-icon{
+  font-size:1.4rem;
+  flex-shrink:0;
+  width:36px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--blue-pale);
+  border-radius:8px;
+}
+
+.learning-info{}
+
+.learning-name{
+  font-size:0.85rem;
+  font-weight:500;
+  color:var(--ink);
+  margin-bottom:2px;
+}
+
+.learning-desc{
+  font-size:0.72rem;
+  color:var(--ink-faint);
+}
+
+/* ── PROJECTS ── */
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
   gap:16px;
 }
 
-.section-divider-label{
-  font-family:var(--font-mono);
-  font-size:0.58rem;
-  letter-spacing:0.2em;
-  text-transform:uppercase;
-  color:var(--ink-dim);
-  white-space:nowrap;
-}
-
-.section-divider-line{
-  flex:1;
-  height:1px;
-  background:var(--border);
-}
-
-/* ── TOOLS GRID ── */
-.tools-grid{
-  padding:0 40px 80px;
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
-  gap:1px;
-  background:var(--border);
+.project-card{
+  background:var(--white);
   border:1px solid var(--border);
-  animation:fadeUp 0.8s 0.2s ease both;
-}
-
-/* ── TOOL CARD ── */
-.tool-card{
-  background:var(--surface);
-  padding:28px;
-  cursor:pointer;
-  transition:background 200ms ease;
+  border-radius:10px;
+  padding:24px;
   text-decoration:none;
   display:block;
+  transition:all 200ms ease;
   position:relative;
   overflow:hidden;
 }
 
-.tool-card::before{
-  content:'';
+.project-card::after{
+  content:'↗';
   position:absolute;
-  inset:0;
-  background:linear-gradient(135deg, transparent 60%, rgba(200,169,110,0.03) 100%);
-  opacity:0;
-  transition:opacity 300ms ease;
+  top:20px;
+  right:20px;
+  font-size:0.9rem;
+  color:var(--ink-faint);
+  transition:all 150ms ease;
 }
 
-.tool-card:hover{background:var(--surface2)}
-.tool-card:hover::before{opacity:1}
-
-.tool-card.empty{cursor:default;opacity:0.4}
-.tool-card.empty:hover{background:var(--surface)}
-.tool-card.empty:hover::before{opacity:0}
-
-.tool-id{
-  font-family:var(--font-mono);
-  font-size:0.55rem;
-  color:var(--ink-dim);
-  letter-spacing:0.15em;
-  margin-bottom:16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+.project-card:hover{
+  border-color:var(--border-blue);
+  box-shadow:0 4px 20px rgba(37,99,235,0.1);
+  transform:translateY(-2px);
 }
 
-.tool-status-live{
-  display:flex;
+.project-card:hover::after{
+  color:var(--blue);
+  transform:translate(2px,-2px);
+}
+
+.project-card.soon{
+  opacity:0.5;
+  cursor:default;
+  pointer-events:none;
+}
+
+.project-card.soon::after{content:''}
+
+.project-status{
+  display:inline-flex;
   align-items:center;
   gap:5px;
-  color:var(--green);
-}
-
-.tool-status-soon{color:var(--ink-dim)}
-
-.tool-icon{
-  font-size:1.8rem;
+  font-size:0.6rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
   margin-bottom:14px;
-  display:block;
-  line-height:1;
 }
 
-.tool-name{
+.project-status.live{color:var(--blue)}
+.project-status.live::before{
+  content:'';
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--blue);
+  animation:blink 2s ease-in-out infinite;
+}
+
+.project-status.soon-label{color:var(--ink-faint)}
+
+.project-name{
   font-family:var(--font-display);
-  font-size:1.3rem;
-  font-weight:700;
-  color:var(--ink);
+  font-size:1.2rem;
+  font-weight:600;
+  color:var(--navy);
   margin-bottom:8px;
   letter-spacing:-0.01em;
 }
 
-.tool-desc{
+.project-desc{
   font-size:0.82rem;
-  color:var(--ink-mid);
-  line-height:1.6;
-  margin-bottom:20px;
+  color:var(--ink-dim);
+  line-height:1.65;
+  margin-bottom:16px;
 }
 
-.tool-tags{
+.project-tags{
   display:flex;
   gap:6px;
   flex-wrap:wrap;
 }
 
-.tool-tag{
-  font-family:var(--font-mono);
-  font-size:0.52rem;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  padding:3px 7px;
-  border:1px solid var(--border2);
+.project-tag{
+  font-size:0.62rem;
+  font-weight:500;
+  padding:2px 8px;
+  border-radius:4px;
+  background:var(--blue-pale);
+  color:var(--blue);
+  border:1px solid var(--border-blue);
+}
+
+.project-tag.grey{
+  background:var(--bg);
+  color:var(--ink-faint);
+  border-color:var(--border);
+}
+
+/* ── CONTACT ── */
+.contact-row{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.contact-link{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 20px;
+  text-decoration:none;
   color:var(--ink-dim);
+  font-size:0.82rem;
+  font-weight:400;
+  transition:all 150ms ease;
 }
 
-.tool-tag.gold{border-color:var(--gold-dim);color:var(--gold)}
-
-.tool-arrow{
-  position:absolute;
-  bottom:28px;
-  right:28px;
-  font-size:0.9rem;
-  color:var(--ink-dim);
-  transition:transform 200ms ease, color 200ms ease;
+.contact-link:hover{
+  border-color:var(--border-blue);
+  color:var(--blue);
+  box-shadow:0 2px 12px rgba(37,99,235,0.08);
 }
 
-.tool-card:hover .tool-arrow{
-  transform:translate(3px, -3px);
-  color:var(--gold);
-}
+.contact-icon{font-size:1rem}
 
 /* ── FOOTER ── */
 footer{
   border-top:1px solid var(--border);
-  padding:24px 40px;
+  padding:24px 48px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  font-family:var(--font-mono);
-  font-size:0.58rem;
-  color:var(--ink-dim);
-  letter-spacing:0.08em;
+  font-size:0.72rem;
+  color:var(--ink-faint);
+  max-width:100%;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
 }
 
 /* ── RESPONSIVE ── */
-@media(max-width:768px){
-  header{padding:20px 24px}
-  .hero{padding:50px 24px 40px}
-  .hero-name{font-size:3rem}
-  .section-divider{padding:0 24px}
-  .tools-grid{padding:0 0 60px;margin:0}
-  .tools-grid{grid-template-columns:1fr}
-  footer{padding:20px 24px;flex-direction:column;gap:8px;text-align:center}
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .hero{grid-template-columns:1fr;padding:60px 24px 40px;gap:40px}
+  .section{padding:48px 24px}
+  .projects-grid{grid-template-columns:1fr}
+  footer{padding:20px 24px;flex-direction:column;gap:6px;text-align:center}
+  .nav-links{display:none}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wordmark">K<span>.</span>C<span>.</span>D</div>
-  <div class="header-right">
-    <div class="status-line">
-      <span class="dot"></span>
-      <span id="clock">—</span>
+<nav>
+  <div class="nav-logo">Keyur <span>Kumar</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#learning">Learning</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">IB Diploma Student</div>
+    <h1 class="hero-name">Keyur<br><em>Kumar</em></h1>
+    <p class="hero-tagline">Building tools, learning systems. IB student with a focus on programming, finance, and personal development.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-secondary">Get in touch</a>
     </div>
   </div>
-</header>
 
-<section class="hero">
-  <div class="hero-label">Personal OS</div>
-  <h1 class="hero-name">Keyur<br><span class="dim">Kumar</span></h1>
-  <p class="hero-desc">A collection of tools built for daily use — news intelligence, research, and more. Each tool is purpose-built, cost-optimized, and runs lean.</p>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-label">IB Diploma Programme</div>
+      <div class="ib-subjects">
+        <div class="subject hl">Physics <span class="subject-badge">HL</span></div>
+        <div class="subject hl">Chemistry <span class="subject-badge">HL</span></div>
+        <div class="subject hl">Maths AA <span class="subject-badge">HL</span></div>
+        <div class="subject sl">Psychology <span class="subject-badge">SL</span></div>
+        <div class="subject sl">English L&L <span class="subject-badge">SL</span></div>
+        <div class="subject sl">Spanish Ab <span class="subject-badge">SL</span></div>
+      </div>
+      <div class="hero-card-footer">
+        📍 International Baccalaureate · Full Diploma
+      </div>
+    </div>
+  </div>
 </section>
 
-<div class="section-divider">
-  <span class="section-divider-label">Tools</span>
-  <div class="section-divider-line"></div>
-  <span class="section-divider-label" id="tool-count">01 active</span>
-</div>
+<!-- ABOUT -->
+<section class="section reveal" id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+  </div>
+  <p class="about-text">
+    I'm an IB student studying <strong>Physics, Chemistry, and Maths at Higher Level</strong>. Outside of school, I spend my time building small tools that solve problems I actually have, learning how money and markets work, and staying physically active. I believe in building systems over relying on motivation — whether that's for studying, fitness, or learning new skills.
+  </p>
+</section>
 
-<div class="tools-grid">
-
-  <!-- TOOL 01 — News Dashboard (LIVE) -->
-  <a class="tool-card" href="https://news.keyurkcd.com" target="_blank" rel="noopener">
-    <div class="tool-id">
-      <span>TOOL — 01</span>
-      <span class="tool-status-live"><span class="dot"></span> LIVE</span>
+<!-- CURRENTLY LEARNING -->
+<section class="section reveal" id="learning">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Currently Learning</h2>
+  </div>
+  <div class="learning-grid">
+    <div class="learning-item">
+      <div class="learning-icon">💻</div>
+      <div class="learning-info">
+        <div class="learning-name">Programming</div>
+        <div class="learning-desc">Python, web development, building tools</div>
+      </div>
     </div>
-    <span class="tool-icon">📰</span>
-    <div class="tool-name">Intel Brief</div>
-    <div class="tool-desc">AI-powered morning intelligence briefing. RSS aggregation across 50+ sources — India, world, AP/Telangana, business, tech, agriculture. One Claude call per day.</div>
-    <div class="tool-tags">
-      <span class="tool-tag gold">Daily</span>
-      <span class="tool-tag">News</span>
-      <span class="tool-tag">AI</span>
-      <span class="tool-tag">Telugu</span>
+    <div class="learning-item">
+      <div class="learning-icon">📈</div>
+      <div class="learning-info">
+        <div class="learning-name">Finance</div>
+        <div class="learning-desc">Investing, economics, financial literacy</div>
+      </div>
     </div>
-    <span class="tool-arrow">↗</span>
-  </a>
-
-  <!-- TOOL 02 — Coming Soon -->
-  <div class="tool-card empty">
-    <div class="tool-id">
-      <span>TOOL — 02</span>
-      <span class="tool-status-soon">COMING SOON</span>
+    <div class="learning-item">
+      <div class="learning-icon">🎸</div>
+      <div class="learning-info">
+        <div class="learning-name">Guitar</div>
+        <div class="learning-desc">Fundamentals and consistent practice</div>
+      </div>
     </div>
-    <span class="tool-icon" style="opacity:0.3">⚙️</span>
-    <div class="tool-name" style="color:var(--ink-dim)">Unnamed Tool</div>
-    <div class="tool-desc">Next tool in development.</div>
-    <div class="tool-tags">
-      <span class="tool-tag">TBD</span>
+    <div class="learning-item">
+      <div class="learning-icon">🗣️</div>
+      <div class="learning-info">
+        <div class="learning-name">Telugu</div>
+        <div class="learning-desc">Reading, writing, and vocabulary</div>
+      </div>
+    </div>
+    <div class="learning-item">
+      <div class="learning-icon">🏋️</div>
+      <div class="learning-info">
+        <div class="learning-name">Fitness</div>
+        <div class="learning-desc">Strength training and active lifestyle</div>
+      </div>
+    </div>
+    <div class="learning-item">
+      <div class="learning-icon">🏀</div>
+      <div class="learning-info">
+        <div class="learning-name">Basketball</div>
+        <div class="learning-desc">Skills and overall athleticism</div>
+      </div>
     </div>
   </div>
+</section>
 
-  <!-- TOOL 03 — Coming Soon -->
-  <div class="tool-card empty">
-    <div class="tool-id">
-      <span>TOOL — 03</span>
-      <span class="tool-status-soon">COMING SOON</span>
-    </div>
-    <span class="tool-icon" style="opacity:0.3">⚙️</span>
-    <div class="tool-name" style="color:var(--ink-dim)">Unnamed Tool</div>
-    <div class="tool-desc">Next tool in development.</div>
-    <div class="tool-tags">
-      <span class="tool-tag">TBD</span>
-    </div>
+<!-- PROJECTS -->
+<section class="section reveal" id="projects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Projects</h2>
   </div>
+  <div class="projects-grid">
 
-  <!-- TOOL 04 — Coming Soon -->
-  <div class="tool-card empty">
-    <div class="tool-id">
-      <span>TOOL — 04</span>
-      <span class="tool-status-soon">COMING SOON</span>
+    <a class="project-card" href="https://news.keyurkcd.com" target="_blank" rel="noopener">
+      <div class="project-status live">Live</div>
+      <div class="project-name">Intel Brief</div>
+      <div class="project-desc">AI-powered morning intelligence briefing. Aggregates 50+ RSS sources across India, world, business, and tech. One Claude API call per day — cost optimized.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Flask</span>
+        <span class="project-tag">Claude API</span>
+        <span class="project-tag">Railway</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://tools.keyurkcd.com" target="_blank" rel="noopener">
+      <div class="project-status live">Live</div>
+      <div class="project-name">Personal Tools</div>
+      <div class="project-desc">A collection of purpose-built tools for daily use. Each tool is cost-optimized and built to solve a specific problem.</div>
+      <div class="project-tags">
+        <span class="project-tag">HTML</span>
+        <span class="project-tag">Vercel</span>
+      </div>
+    </a>
+
+    <div class="project-card soon">
+      <div class="project-status soon-label">Coming Soon</div>
+      <div class="project-name">Unnamed Tool</div>
+      <div class="project-desc">Next project in development.</div>
+      <div class="project-tags">
+        <span class="project-tag grey">TBD</span>
+      </div>
     </div>
-    <span class="tool-icon" style="opacity:0.3">⚙️</span>
-    <div class="tool-name" style="color:var(--ink-dim)">Unnamed Tool</div>
-    <div class="tool-desc">Next tool in development.</div>
-    <div class="tool-tags">
-      <span class="tool-tag">TBD</span>
+
+    <div class="project-card soon">
+      <div class="project-status soon-label">Coming Soon</div>
+      <div class="project-name">Unnamed Tool</div>
+      <div class="project-desc">Next project in development.</div>
+      <div class="project-tags">
+        <span class="project-tag grey">TBD</span>
+      </div>
     </div>
+
   </div>
+</section>
 
-</div>
+<!-- CONTACT -->
+<section class="section reveal" id="contact">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Contact</h2>
+  </div>
+  <div class="contact-row">
+    <a class="contact-link" href="mailto:keyurcd@gmail.com">
+      <span class="contact-icon">✉️</span>
+      keyurcd@gmail.com
+    </a>
+    <a class="contact-link" href="https://github.com/keyurkcd" target="_blank" rel="noopener">
+      <span class="contact-icon">⌥</span>
+      github.com/keyurkcd
+    </a>
+  </div>
+</section>
 
 <footer>
-  <span>keyurkcd.com — Personal OS</span>
-  <span id="footer-date">—</span>
+  <span>Keyur Kumar — keyurkcd.com</span>
+  <span id="footer-date"></span>
 </footer>
 
 <script>
-function updateClock() {
-  const now = new Date();
-  const time = now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', timeZone:'Asia/Kolkata'});
-  const date = now.toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
-  document.getElementById('clock').textContent = `IST ${time}`;
-  document.getElementById('footer-date').textContent = date;
-}
-updateClock();
-setInterval(updateClock, 1000);
+// Clock
+document.getElementById('footer-date').textContent =
+  new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
